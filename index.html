@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fr" data-theme="four" data-police="journal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boulangerie artisanale Aubade à Tours</title>
+<meta name="description" content="Boulangerie artisanale à Tours : pains au levain, viennoiseries au beurre, horaires, adresse et réservation à retirer en boutique.">
+<meta name="theme-color" content="#120b07">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  document.documentElement.classList.add('js');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('calme'))
+    document.documentElement.classList.add('calme');
+</script>
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <a class="marque" href="#haut" aria-label="Retour en haut de la page">
+    <svg viewBox="0 0 48 32" aria-hidden="true"><path class="soleil" d="M6 28a18 18 0 0 1 36 0z"/><path class="rayons" d="M14 17l4 4M24 12v6M34 17l-4 4"/><path class="horizon" d="M2 29.5h44"/></svg>
+    <span data-champ="nom">Aubade</span>
+  </a>
+  <nav aria-label="Rubriques">
+    <a href="#nuit" data-section="nuit">La nuit</a>
+    <a href="#pains" data-vers="pains">Les pains</a>
+    <a href="#venir">Venir</a>
+  </nav>
+  <p class="etat" data-etat></p>
+  <button type="button" class="pause" aria-pressed="false" aria-label="Figer les animations" title="Figer les animations"><span class="icone" aria-hidden="true"></span></button>
+  <button type="button" class="bouton principal petit" data-ouvrir-reservation>Réserver<span class="compte" data-compte hidden></span></button>
+</header>
+
+<main id="contenu">
+  <section class="porte" id="haut" aria-labelledby="titre-porte">
+    <div class="porte-scene">
+      <canvas class="porte-toile" aria-hidden="true"></canvas>
+      <div class="porte-contenu">
+        <div class="mot-boite" aria-hidden="true"><span class="mot-secours" data-champ="nom">Aubade</span></div>
+        <div class="porte-bas">
+          <div class="porte-titre">
+            <p class="porte-metier"><span data-champ="metier">Boulangerie artisanale à Tours</span> <span class="demo">Démonstration, boulangerie fictive</span></p>
+            <h1 id="titre-porte"><span class="visuellement-cache" data-champ="nom">Aubade</span><span class="accroche" data-champ="accroche">Le pain est prêt avant que la ville se lève.</span></h1>
+          </div>
+          <div class="porte-agir">
+            <div class="actions">
+              <a class="bouton principal" href="#pains" data-vers="pains">Voir les pains du jour<span class="fleche" aria-hidden="true">↓</span></a>
+              <button type="button" class="bouton contour" data-ouvrir-reservation>Réserver pour retirer</button>
+            </div>
+            <p class="porte-pratique"><span class="etat" data-etat></span><span><span data-champ="adresse">12 rue de l’Exemple, 37000 Tours</span> · <a data-itineraire target="_blank" rel="noopener">Itinéraire</a></span></p>
+          </div>
+        </div>
+      </div>
+      <p class="porte-suite" aria-hidden="true">Il est 2 heures du matin.</p>
+    </div>
+  </section>
+
+  <section class="film" id="nuit" data-section="nuit" aria-labelledby="titre-nuit">
+    <div class="film-scene">
+      <canvas class="film-toile" role="img" aria-label="La nuit au fournil, filmée : la farine, le pétrin, le feu, la fournée, la croûte, puis l’ouverture"></canvas>
+      <canvas class="film-poussiere" aria-hidden="true"></canvas>
+      <div class="film-voile" aria-hidden="true"></div>
+      <h2 class="film-titre" id="titre-nuit" data-champ="titreNuit">La nuit au fournil</h2>
+      <p class="film-heure" aria-hidden="true"></p>
+      <ol class="film-chapitres"></ol>
+      <div class="film-reperes" role="group" aria-label="Aller à un moment de la nuit"><span class="fil" aria-hidden="true"></span></div>
+      <a class="passer" href="#pains" data-vers="pains">Passer la nuit</a>
+    </div>
+  </section>
+
+  <div class="rubans" aria-hidden="true">
+    <div class="ruban ruban-a"><div class="piste" data-ruban="produits"></div></div>
+    <div class="ruban ruban-b"><div class="piste" data-ruban="devise"></div></div>
+  </div>
+
+  <section class="roue" id="pains" aria-labelledby="titre-roue">
+    <div class="roue-scene">
+      <div class="roue-entete">
+        <h2 id="titre-roue">En vitrine ce matin</h2>
+        <a class="lien" href="#liste">Tout voir, avec les prix</a>
+      </div>
+      <div class="disque"></div>
+      <div class="fiche-roue"></div>
+      <div class="roue-nav">
+        <button type="button" class="roue-prec" aria-label="Produit précédent">←</button>
+        <p class="roue-compte" aria-live="polite"></p>
+        <button type="button" class="roue-suiv" aria-label="Produit suivant">→</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="liste" id="liste" aria-labelledby="titre-liste">
+    <div class="liste-tete">
+      <h2 id="titre-liste" data-mots>Toute la vitrine</h2>
+      <p>Prix et disponibilités mis à jour par la boulangerie.</p>
+    </div>
+    <div class="filtres" role="group" aria-label="Filtrer les produits"></div>
+    <ul class="lignes"></ul>
+    <div class="apercu-souris" aria-hidden="true"><img alt=""></div>
+  </section>
+
+  <section class="saison" id="saison" aria-labelledby="titre-saison"></section>
+
+  <section class="manifeste" aria-label="La maison">
+    <p class="manifeste-texte"></p>
+  </section>
+
+  <section class="venir" id="venir" aria-labelledby="titre-venir">
+    <div class="venir-photo" aria-hidden="true"><img src="images/produits/boutique.webp" alt="" width="733" height="1100" loading="lazy"></div>
+    <div class="venir-infos">
+      <h2 id="titre-venir" data-mots>Venir à la boulangerie</h2>
+      <p class="etat grand" data-etat></p>
+      <div class="journee" aria-hidden="true">
+        <div class="barre"></div>
+        <div class="graduations"></div>
+      </div>
+      <table class="horaires"><caption class="visuellement-cache">Horaires de la semaine</caption><tbody></tbody></table>
+      <p class="fermetures"></p>
+      <div class="coordonnees">
+        <div>
+          <h3>Adresse</h3>
+          <p data-champ="adresse"></p>
+          <p><a class="bouton principal petit" data-itineraire target="_blank" rel="noopener">Itinéraire<span class="fleche" aria-hidden="true">→</span></a></p>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <p><a class="telephone" data-telephone></a></p>
+          <p class="doux">Pour une commande, un SMS suffit : la boulangerie confirme.</p>
+        </div>
+        <div><h3>Accès</h3><p data-champ="acces"></p></div>
+        <div><h3>Paiements</h3><p data-champ="paiements"></p></div>
+        <div><h3>Allergènes</h3><p>Indiqués sur chaque produit. En cas d’allergie, demandez en boutique : tout est fait dans le même fournil.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fin" aria-labelledby="titre-fin">
+    <h2 id="titre-fin" data-mots>À demain matin.</h2>
+    <button type="button" class="bouton principal" data-ouvrir-reservation>Réserver pour demain<span class="fleche" aria-hidden="true">→</span></button>
+  </section>
+</main>
+
+<footer class="pied">
+  <canvas class="pied-mot" aria-hidden="true"></canvas>
+  <div class="pied-liens">
+    <a href="#carte">Carte à scanner (QR)</a>
+    <button type="button" data-ouvrir-mentions>Mentions légales</button>
+    <button type="button" data-ouvrir-gestion>Espace boulanger</button>
+  </div>
+  <p class="pied-petit">Site de démonstration, boulangerie fictive · photos et vidéos : Pexels · aucune donnée collectée.</p>
+</footer>
+
+<nav class="barre-mobile" aria-label="Actions rapides">
+  <a data-appeler>Appeler</a>
+  <a data-itineraire target="_blank" rel="noopener">Itinéraire</a>
+  <button type="button" data-ouvrir-reservation>Réserver<span class="compte" data-compte hidden></span></button>
+</nav>
+
+<dialog class="fenetre panneau" id="reservation" aria-labelledby="titre-reservation">
+  <div class="fenetre-tete">
+    <h2 id="titre-reservation">Ma réservation</h2>
+    <button type="button" class="fermer" data-fermer aria-label="Fermer">×</button>
+  </div>
+  <p class="doux">Rien n’est payé en ligne : vous envoyez votre liste par SMS, la boulangerie confirme.</p>
+  <ul class="panier"></ul>
+  <p class="panier-vide">Aucun produit pour l’instant. Touchez « Ajouter » sur un produit de la vitrine.</p>
+  <p class="panier-total"></p>
+  <form class="retrait" novalidate>
+    <div class="champs">
+      <label>Jour de retrait<input type="date" name="jour" required></label>
+      <label>Heure<select name="heure" required></select></label>
+    </div>
+    <label>Votre nom<input type="text" name="nom" autocomplete="name" required></label>
+    <label>Précision (facultatif)<textarea name="note" rows="2"></textarea></label>
+    <p class="erreur" role="alert" hidden></p>
+    <p class="apercu" hidden></p>
+    <div class="actions">
+      <button type="submit" class="bouton principal">Envoyer par SMS<span class="fleche" aria-hidden="true">→</span></button>
+      <button type="button" class="bouton contour" data-copier>Copier le message</button>
+    </div>
+    <p class="doux">Pas de SMS sur cet appareil ? Appelez le <a data-telephone></a>.</p>
+  </form>
+</dialog>
+
+<dialog class="fenetre" id="mentions" aria-labelledby="titre-mentions">
+  <div class="fenetre-tete">
+    <h2 id="titre-mentions">Mentions légales</h2>
+    <button type="button" class="fermer" data-fermer aria-label="Fermer">×</button>
+  </div>
+  <p><strong>À compléter avant mise en ligne</strong> (obligatoire pour un site professionnel) :</p>
+  <ul class="a-completer">
+    <li>Raison sociale ou nom, forme juridique : [à compléter]</li>
+    <li>Adresse du siège, téléphone, courriel : [à compléter]</li>
+    <li>SIRET et numéro de TVA le cas échéant : [à compléter]</li>
+    <li>Responsable de la publication : [à compléter]</li>
+    <li>Hébergeur (nom, adresse, téléphone) : [à compléter]</li>
+    <li>Médiateur de la consommation : [à compléter]</li>
+  </ul>
+  <p>Ce site ne dépose pas de cookies et ne collecte aucune donnée. La réservation part de votre téléphone, par SMS.</p>
+  <p class="doux">Photos et vidéos de démonstration : Pexels (licence Pexels), à remplacer par celles du commerce.</p>
+</dialog>
+
+<section class="carte-qr" id="vue-carte" aria-label="Carte de la boulangerie" hidden></section>
+<aside class="gestion" id="gestion" aria-label="Espace boulanger" hidden></aside>
+<div id="impression" aria-hidden="true"></div>
+<p class="annonce" role="status" aria-live="polite"></p>
+
+<noscript><p class="sans-js">Horaires, adresse et produits s’affichent avec JavaScript. Adresse : 12 rue de l’Exemple, 37000 Tours.</p></noscript>
+<script src="js/contenu.js"></script>
+<script src="js/magasin.js"></script>
+<script src="js/site.js"></script>
+<script src="js/mouvement.js"></script>
+<script src="js/gestion.js"></script>
+</body>
+</html>

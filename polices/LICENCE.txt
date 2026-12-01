@@ -1,0 +1,7 @@
+Polices utilisées par le site, sous licence SIL Open Font License 1.1 (libre, usage commercial autorisé) :
+
+- Archivo, © The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+- Bodoni Moda, © The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)
+
+Texte de la licence : https://openfontlicense.org
+Fichiers fournis par Google Fonts (partie « latin »).
